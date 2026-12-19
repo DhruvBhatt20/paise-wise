@@ -1,0 +1,20 @@
+# Secrets: never commit these. .env.example holds safe placeholders instead.
+.env
+.env.*
+!.env.example
+
+# Installed packages: recreated by `npm install`
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+
+# macOS clutter
+.DS_Store

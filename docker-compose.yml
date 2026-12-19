@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: finsight_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: finsight
+      POSTGRES_PASSWORD: finsight_secret
+      POSTGRES_DB: finsight_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: finsight_redis
+    restart: always
+    ports:
+      - '6379:6379'
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: finsight_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://finsight:finsight_secret@postgres:5432/finsight_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your_super_secret_jwt_key_change_in_production
+      JWT_REFRESH_SECRET: your_refresh_secret_key_change_in_production
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      PLAID_CLIENT_ID: ${PLAID_CLIENT_ID}
+      PLAID_SECRET: ${PLAID_SECRET}
+      PLAID_ENV: sandbox
+      EXCHANGE_RATE_API_KEY: ${EXCHANGE_RATE_API_KEY}
+      PORT: 5000
+      NODE_ENV: production
+      FRONTEND_URL: http://localhost:3000
+    ports:
+      - '5000:5000'
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: finsight_frontend
+    restart: always
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+      REACT_APP_PLAID_ENV: sandbox
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

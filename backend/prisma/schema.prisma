@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String        @id @default(uuid())
+  email            String        @unique
+  password         String
+  name             String
+  currency         String        @default("USD")
+  monthlyIncome    Float         @default(0)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  transactions     Transaction[]
+  budgets          Budget[]
+  plaidItems       PlaidItem[]
+  alerts           Alert[]
+  aiChats          AiChat[]
+  refreshTokens    RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("refresh_tokens")
+}
+
+model PlaidItem {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken  String
+  itemId       String        @unique
+  institutionName String?
+  institutionId   String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  accounts     PlaidAccount[]
+
+  @@map("plaid_items")
+}
+
+model PlaidAccount {
+  id           String        @id @default(uuid())
+  plaidItemId  String
+  plaidItem    PlaidItem     @relation(fields: [plaidItemId], references: [id], onDelete: Cascade)
+  accountId    String        @unique
+  name         String
+  mask         String?
+  type         String
+  subtype      String?
+  balance      Float         @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+
+  @@map("plaid_accounts")
+}
+
+model Transaction {
+  id              String       @id @default(uuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plaidAccountId  String?
+  plaidAccount    PlaidAccount? @relation(fields: [plaidAccountId], references: [id])
+  plaidTxId       String?      @unique
+  amount          Float
+  currency        String       @default("USD")
+  amountUSD       Float
+  category        String
+  subcategory     String?
+  merchant        String?
+  description     String
+  date            DateTime
+  type            TransactionType
+  isAnomaly       Boolean      @default(false)
+  anomalyReason   String?
+  tags            String[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([userId, date])
+  @@index([userId, category])
+  @@map("transactions")
+}
+
+model Budget {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    String
+  amount      Float
+  period      BudgetPeriod @default(MONTHLY)
+  month       Int
+  year        Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, category, month, year])
+  @@map("budgets")
+}
+
+model Alert {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        AlertType
+  message     String
+  data        Json?
+  isRead      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  @@map("alerts")
+}
+
+model AiChat {
+  id          String     @id @default(uuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  messages    Json
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@map("ai_chats")
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum BudgetPeriod {
+  MONTHLY
+  WEEKLY
+  YEARLY
+}
+
+enum AlertType {
+  BUDGET_EXCEEDED
+  BUDGET_WARNING
+  ANOMALY_DETECTED
+  LARGE_TRANSACTION
+  GOAL_ACHIEVED
+}
