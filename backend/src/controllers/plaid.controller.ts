@@ -33,7 +33,7 @@ export const createLinkToken = async (req: AuthRequest, res: Response, next: Nex
   try {
     const request: LinkTokenCreateRequest = {
       user: { client_user_id: req.userId! },
-      client_name: 'FinSight AI',
+      client_name: 'PaiseWise',
       products: [Products.Transactions],
       country_codes: [CountryCode.Us],
       language: 'en',

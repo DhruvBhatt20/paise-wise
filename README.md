@@ -1,4 +1,4 @@
-# FinSight AI — Intelligent Personal Finance Platform
+# PaiseWise: Intelligent Personal Finance Platform
 
 > A production-grade, full-stack finance tracker with AI-powered insights, real bank integration via Plaid, live currency conversion, anomaly detection, and smart budget alerts.
 
@@ -34,7 +34,7 @@
 **Step 1:** Clone and enter the project
 ```bash
 git clone <your-repo-url>
-cd finsight-ai
+cd paise-wise
 ```
 
 **Step 2:** Set up environment variables
@@ -58,14 +58,14 @@ docker-compose up --build
 **Step 4:** Run database migrations + seed demo data
 ```bash
 # In a new terminal (while docker is running)
-docker exec finsight_backend npx prisma migrate dev --name init
-docker exec finsight_backend npx ts-node src/prisma/seed.ts
+docker exec paisewise_backend npx prisma migrate dev --name init
+docker exec paisewise_backend npx ts-node src/prisma/seed.ts
 ```
 
 **Step 5:** Open the app
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:5000
-- Demo login: `demo@finsight.ai` / `password123`
+- Demo login: `demo@example.com` / `password123`
 
 ---
 
@@ -75,8 +75,8 @@ docker exec finsight_backend npx ts-node src/prisma/seed.ts
 
 Using Docker just for DBs:
 ```bash
-docker run -d --name finsight_pg -e POSTGRES_USER=finsight -e POSTGRES_PASSWORD=finsight_secret -e POSTGRES_DB=finsight_db -p 5432:5432 postgres:15-alpine
-docker run -d --name finsight_redis -p 6379:6379 redis:7-alpine
+docker run -d --name paisewise_pg -e POSTGRES_USER=paisewise -e POSTGRES_PASSWORD=paisewise_secret -e POSTGRES_DB=paisewise_db -p 5432:5432 postgres:15-alpine
+docker run -d --name paisewise_redis -p 6379:6379 redis:7-alpine
 ```
 
 Or install PostgreSQL and Redis natively on your machine.
@@ -97,7 +97,7 @@ cp ../.env.example .env
 
 Edit `backend/.env`:
 ```env
-DATABASE_URL=postgresql://finsight:finsight_secret@localhost:5432/finsight_db
+DATABASE_URL=postgresql://paisewise:paisewise_secret@localhost:5432/paisewise_db
 REDIS_URL=redis://localhost:6379
 JWT_SECRET=any_random_secret_string_here
 JWT_REFRESH_SECRET=another_random_secret_here
@@ -171,7 +171,7 @@ Frontend runs at http://localhost:3000
 ## 📁 Project Structure
 
 ```
-finsight-ai/
+paise-wise/
 ├── docker-compose.yml
 ├── .env.example
 │
@@ -331,4 +331,4 @@ Set environment variables in Railway dashboard.
 
 ---
 
-*Built with ❤️ — FinSight AI demonstrates: REST API design, JWT auth, Prisma ORM, Redis caching, Plaid integration, Claude AI streaming, real-time anomaly detection, and React data visualization.*
+*Built with ❤️ — PaiseWise demonstrates: REST API design, JWT auth, Prisma ORM, Redis caching, Plaid integration, Claude AI streaming, real-time anomaly detection, and React data visualization.*

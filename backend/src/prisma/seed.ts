@@ -9,10 +9,10 @@ async function main() {
   const hashedPassword = await bcrypt.hash('password123', 10);
 
   const user = await prisma.user.upsert({
-    where: { email: 'demo@finsight.ai' },
+    where: { email: 'demo@example.com' },
     update: {},
     create: {
-      email: 'demo@finsight.ai',
+      email: 'demo@example.com',
       password: hashedPassword,
       name: 'Demo User',
       currency: 'USD',
@@ -104,7 +104,7 @@ async function main() {
   }
   console.log('✅ Budgets seeded');
   console.log('\n🎉 Seeding complete!');
-  console.log('📧 Demo login: demo@finsight.ai | 🔑 Password: password123');
+  console.log('📧 Demo login: demo@example.com | 🔑 Password: password123');
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect());

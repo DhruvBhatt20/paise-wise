@@ -59,7 +59,7 @@ export const AppLayout: React.FC = () => {
             <TrendingUp size={20} color="white" />
           </div>
           <div>
-            <div style={{ fontFamily: 'Syne', fontSize: 18, fontWeight: 700 }}>FinSight</div>
+            <div style={{ fontFamily: 'Syne', fontSize: 18, fontWeight: 700 }}>PaiseWise</div>
             <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: -2 }}>AI Finance</div>
           </div>
           <button style={{ marginLeft: 'auto', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'none' }}

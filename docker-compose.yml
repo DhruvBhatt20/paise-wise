@@ -3,12 +3,12 @@ version: '3.8'
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: finsight_postgres
+    container_name: paisewise_postgres
     restart: always
     environment:
-      POSTGRES_USER: finsight
-      POSTGRES_PASSWORD: finsight_secret
-      POSTGRES_DB: finsight_db
+      POSTGRES_USER: paisewise
+      POSTGRES_PASSWORD: paisewise_secret
+      POSTGRES_DB: paisewise_db
     ports:
       - '5432:5432'
     volumes:
@@ -16,7 +16,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: finsight_redis
+    container_name: paisewise_redis
     restart: always
     ports:
       - '6379:6379'
@@ -25,10 +25,10 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: finsight_backend
+    container_name: paisewise_backend
     restart: always
     environment:
-      DATABASE_URL: postgresql://finsight:finsight_secret@postgres:5432/finsight_db
+      DATABASE_URL: postgresql://paisewise:paisewise_secret@postgres:5432/paisewise_db
       REDIS_URL: redis://redis:6379
       JWT_SECRET: your_super_secret_jwt_key_change_in_production
       JWT_REFRESH_SECRET: your_refresh_secret_key_change_in_production
@@ -50,7 +50,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: finsight_frontend
+    container_name: paisewise_frontend
     restart: always
     environment:
       REACT_APP_API_URL: http://localhost:5000/api

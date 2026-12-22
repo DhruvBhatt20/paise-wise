@@ -24,10 +24,10 @@ export const LoginPage: React.FC = () => {
   };
 
   const demoLogin = async () => {
-    setForm({ email: 'demo@finsight.ai', password: 'password123' });
+    setForm({ email: 'demo@example.com', password: 'password123' });
     setLoading(true);
     try {
-      await authActions.login('demo@finsight.ai', 'password123');
+      await authActions.login('demo@example.com', 'password123');
       toast.success('Logged in as Demo User');
       navigate('/dashboard');
     } catch { toast.error('Demo login failed'); }
@@ -46,7 +46,7 @@ export const LoginPage: React.FC = () => {
             <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <TrendingUp size={24} color="white" />
             </div>
-            <span style={{ fontFamily: 'Syne', fontSize: 26, fontWeight: 800 }}>FinSight AI</span>
+            <span style={{ fontFamily: 'Syne', fontSize: 26, fontWeight: 800 }}>PaiseWise</span>
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Your intelligent finance companion</p>
         </div>

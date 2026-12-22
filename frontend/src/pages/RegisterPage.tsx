@@ -17,7 +17,7 @@ export const RegisterPage: React.FC = () => {
     setLoading(true);
     try {
       await authActions.register({ ...form, monthlyIncome: Number(form.monthlyIncome) || 0 });
-      toast.success('Account created! Welcome to FinSight AI!');
+      toast.success('Account created! Welcome to PaiseWise!');
       navigate('/dashboard');
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error || 'Registration failed';
@@ -35,7 +35,7 @@ export const RegisterPage: React.FC = () => {
             <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <TrendingUp size={24} color="white" />
             </div>
-            <span style={{ fontFamily: 'Syne', fontSize: 26, fontWeight: 800 }}>FinSight AI</span>
+            <span style={{ fontFamily: 'Syne', fontSize: 26, fontWeight: 800 }}>PaiseWise</span>
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Start your financial journey</p>
         </div>

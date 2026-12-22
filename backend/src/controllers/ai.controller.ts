@@ -26,7 +26,7 @@ const buildFinancialContext = async (userId: string) => {
   });
 
   return `
-You are FinSight AI, a personal financial advisor. Here is the current financial data for ${user?.name}:
+You are PaiseWise AI, a personal financial advisor. Here is the current financial data for ${user?.name}:
 
 CURRENT MONTH SUMMARY:
 - Monthly Income: $${income.toFixed(2)} (expected: $${user?.monthlyIncome})

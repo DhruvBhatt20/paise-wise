@@ -193,7 +193,7 @@ export const AiAdvisorPage: React.FC = () => {
             <BrainCircuit size={18} color="white" />
           </div>
           <div>
-            <div style={{ fontWeight: 600, fontSize: 15 }}>FinSight AI Advisor</div>
+            <div style={{ fontWeight: 600, fontSize: 15 }}>PaiseWise AI Advisor</div>
             <div style={{ fontSize: 12, color: 'var(--green)', display: 'flex', alignItems: 'center', gap: 4 }}>
               <span style={{ width: 6, height: 6, background: 'var(--green)', borderRadius: '50%' }} /> Online
             </div>

@@ -63,7 +63,7 @@ app.use((_req, res) => {
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  logger.info(`🚀 FinSight AI Backend running on port ${PORT}`);
+  logger.info(`🚀 PaiseWise Backend running on port ${PORT}`);
 });
 
 export default app;
