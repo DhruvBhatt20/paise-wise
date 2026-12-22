@@ -328,7 +328,3 @@ Set environment variables in Railway dashboard.
 2. Add PostgreSQL + Redis services
 3. Set environment variables
 4. Deploy backend as Web Service, frontend as Static Site
-
----
-
-*Built with ❤️ — PaiseWise demonstrates: REST API design, JWT auth, Prisma ORM, Redis caching, Plaid integration, Claude AI streaming, real-time anomaly detection, and React data visualization.*
