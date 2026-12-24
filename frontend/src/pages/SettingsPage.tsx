@@ -121,8 +121,8 @@ export const SettingsPage: React.FC = () => {
                 </div>
                 <div className="form-group">
                   <label className="form-label">Email Address</label>
-                  <input className="form-input" style={{ maxWidth: 400 }} value={user?.email} disabled
-                    style={{ maxWidth: 400, opacity: 0.6, cursor: 'not-allowed' } as React.CSSProperties} />
+                  <input className="form-input" value={user?.email ?? ''} disabled
+                    style={{ maxWidth: 400, opacity: 0.6, cursor: 'not-allowed' }} />
                   <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Email cannot be changed</span>
                 </div>
                 <div className="grid-2" style={{ maxWidth: 400, gap: 12 }}>

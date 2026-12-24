@@ -159,7 +159,7 @@ export const TransactionsPage: React.FC = () => {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span style={{ fontWeight: 500 }}>{tx.description}</span>
-                        {tx.isAnomaly && <AlertTriangle size={14} color="var(--yellow)" title={tx.anomalyReason || 'Anomaly detected'} />}
+                        {tx.isAnomaly && <span title={tx.anomalyReason || 'Anomaly detected'}><AlertTriangle size={14} color="var(--yellow)" /></span>}
                       </div>
                     </td>
                     <td><span className="badge badge-blue">{tx.category}</span></td>

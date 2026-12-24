@@ -58,7 +58,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Anomaly alert */}
-      {summary?.anomalies?.length > 0 && (
+      {summary && summary.anomalies.length > 0 && (
         <div style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 10, padding: '12px 16px', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 10 }}>
           <AlertTriangle size={18} color="var(--yellow)" />
           <span style={{ fontSize: 14, color: 'var(--yellow)' }}>
