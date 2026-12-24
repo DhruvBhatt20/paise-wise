@@ -1,7 +1,7 @@
 import { prisma } from '../config/prisma';
 import { AlertType } from '@prisma/client';
 
-export const checkBudgetAlerts = async (userId: string, category: string, amount: number) => {
+export const checkBudgetAlerts = async (userId: string, category: string) => {
   const now = new Date();
   const month = now.getMonth() + 1;
   const year = now.getFullYear();
@@ -19,7 +19,7 @@ export const checkBudgetAlerts = async (userId: string, category: string, amount
     _sum: { amountUSD: true },
   });
 
-  const totalSpent = (agg._sum.amountUSD || 0) + amount;
+  const totalSpent = (agg._sum.amountUSD || 0);
   const percentage = (totalSpent / budget.amount) * 100;
 
   if (percentage >= 100) {

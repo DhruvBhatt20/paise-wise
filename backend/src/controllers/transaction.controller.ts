@@ -59,7 +59,7 @@ export const createTransaction = async (req: AuthRequest, res: Response, next: N
 
     // Run anomaly detection and budget alerts in background
     detectAnomalies(req.userId!, transaction).catch(console.error);
-    if (type === 'EXPENSE') checkBudgetAlerts(req.userId!, category, Number(amount)).catch(console.error);
+    if (type === 'EXPENSE') checkBudgetAlerts(req.userId!, category).catch(console.error);
     await cacheDelPattern(`analytics:${req.userId}:*`);
 
     res.status(201).json(transaction);
