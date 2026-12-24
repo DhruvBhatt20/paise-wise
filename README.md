@@ -64,7 +64,7 @@ docker exec paisewise_backend npx ts-node src/prisma/seed.ts
 
 **Step 5:** Open the app
 - Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
+- Backend API: http://localhost:5001
 - Demo login: `demo@example.com` / `password123`
 
 ---
@@ -106,7 +106,7 @@ PLAID_CLIENT_ID=your_plaid_id
 PLAID_SECRET=your_plaid_secret
 PLAID_ENV=sandbox
 EXCHANGE_RATE_API_KEY=your_key
-PORT=5000
+PORT=5001
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000
 ```
@@ -125,7 +125,7 @@ npx ts-node src/prisma/seed.ts
 npm run dev
 ```
 
-Backend runs at http://localhost:5000
+Backend runs at http://localhost:5001
 
 ---
 
@@ -138,7 +138,7 @@ cd frontend
 npm install
 
 # Create .env (optional, proxy is set in package.json)
-echo "REACT_APP_API_URL=http://localhost:5000/api" > .env
+echo "REACT_APP_API_URL=http://localhost:5001/api" > .env
 
 # Start frontend
 npm start

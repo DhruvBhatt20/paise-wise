@@ -13,5 +13,5 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/prisma ./prisma
 COPY package*.json ./
 RUN mkdir -p logs
-EXPOSE 5000
+EXPOSE 5001
 CMD ["sh", "-c", "npx prisma migrate deploy && node dist/index.js"]
