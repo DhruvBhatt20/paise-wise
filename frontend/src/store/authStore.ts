@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { useState, useEffect } from 'react';
 import { User } from '../types';
 import { authApi } from '../services/api';
 
@@ -13,7 +13,7 @@ interface AuthState {
   updateUser: (data: Partial<User>) => void;
 }
 
-// Simple state store without zustand (using React context instead)
+// Small hand-written store: components subscribe and re-render on changes
 let storeListeners: Array<() => void> = [];
 let storeState: { user: User | null; isAuthenticated: boolean; isLoading: boolean } = {
   user: null,
@@ -70,7 +70,6 @@ export const authActions = {
 };
 
 // Make it work as a React hook
-import { useState, useEffect } from 'react';
 export const useAuth = (): AuthState => {
   const [, forceUpdate] = useState(0);
   useEffect(() => authStore.subscribe(() => forceUpdate(n => n + 1)), []);
