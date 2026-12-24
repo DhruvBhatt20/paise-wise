@@ -23,14 +23,25 @@ export const checkBudgetAlerts = async (userId: string, category: string) => {
   const percentage = (totalSpent / budget.amount) * 100;
 
   if (percentage >= 100) {
-    await prisma.alert.create({
-      data: {
+    // Alert only once per category per month
+    const recentExceeded = await prisma.alert.findFirst({
+      where: {
         userId,
         type: AlertType.BUDGET_EXCEEDED,
-        message: `Budget exceeded for ${category}! Spent $${totalSpent.toFixed(2)} of $${budget.amount} budget (${percentage.toFixed(0)}%)`,
-        data: { category, spent: totalSpent, budget: budget.amount, percentage },
+        createdAt: { gte: startOfMonth },
+        data: { path: ['category'], equals: category },
       },
     });
+    if (!recentExceeded) {
+      await prisma.alert.create({
+        data: {
+          userId,
+          type: AlertType.BUDGET_EXCEEDED,
+          message: `Budget exceeded for ${category}! Spent $${totalSpent.toFixed(2)} of $${budget.amount} budget (${percentage.toFixed(0)}%)`,
+          data: { category, spent: totalSpent, budget: budget.amount, percentage },
+        },
+      });
+    }
   } else if (percentage >= 80) {
     // Avoid duplicate warning alerts
     const recentWarning = await prisma.alert.findFirst({
